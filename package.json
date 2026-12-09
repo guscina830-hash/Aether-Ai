@@ -4,7 +4,7 @@
   "private": true,
   "description": "AETHER AI - Personal AI Workspace",
   "scripts": {
-    "build:www": "rm -rf www && mkdir -p www && cp index.html styles.css app.js sw.js manifest.webmanifest www/ && cp -r assets www/"
+    "build:www": "rm -rf www && mkdir -p www && cp index.html styles.css app.js sw.js manifest.webmanifest www/ && (cp -r assets www/ 2>/dev/null || mkdir -p www/assets)"
   },
   "dependencies": {
     "@capacitor/android": "^6.1.0",
