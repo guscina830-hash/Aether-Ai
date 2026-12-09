@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="AETHER AI - Personal AI Workspace" />
+  <title>AETHER AI</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true">◈</span>AETHER<span class="brand-ai">AI</span></div>
+    <div class="status-chip" id="statusChip"><span class="status-dot"></span><span id="statusText">Memuat…</span></div>
+  </header>
+
+  <main class="app">
+    <!-- HOME -->
+    <section class="view active" id="view-home" data-view="home">
+      <div class="card hero" data-anim>
+        <p class="eyebrow">PERSONAL AI WORKSPACE</p>
+        <h1>Selamat datang di <span class="grad">AETHER AI</span></h1>
+        <p class="muted" id="heroStatus">Memuat status…</p>
+        <div class="row" style="margin-top:14px">
+          <button class="btn" data-go="chat">Mulai Chat</button>
+          <button class="btn ghost" data-go="tools">AI Tools</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card stat" data-anim><span class="muted small">Pesan Anda</span><strong class="num" id="statUser">0</strong></div>
+        <div class="card stat" data-anim><span class="muted small">Catatan</span><strong class="num" id="statPins">0/12</strong></div>
+        <div class="card stat" data-anim><span class="muted small">AI Tools</span><strong class="num">8</strong></div>
+      </div>
+
+      <h2 class="section-title" data-anim>Akses Cepat</h2>
+      <div class="quick">
+        <button class="card quick-card" data-go="chat" data-anim><span>💬</span>AI Chat</button>
+        <button class="card quick-card" data-go="pinned" data-anim><span>📌</span>Pinned Space</button>
+        <button class="card quick-card" data-go="settings" data-anim><span>⚙️</span>Settings</button>
+      </div>
+    </section>
+
+    <!-- AI CHAT -->
+    <section class="view" id="view-chat" data-view="chat">
+      <div class="chat-head" data-anim>
+        <div>
+          <h2>AI Chat</h2>
+          <p class="muted small">Riwayat tersimpan di perangkat ini</p>
+        </div>
+        <button class="btn ghost small" id="clearChatBtn">Clear</button>
+      </div>
+
+      <div class="chat-log" id="chatLog" data-lenis-prevent></div>
+
+      <div class="composer" data-anim>
+        <textarea id="chatInput" rows="1" placeholder="Tulis pesan… (Enter kirim, Shift+Enter baris baru)" aria-label="Pesan"></textarea>
+        <button class="btn send" id="sendBtn" aria-label="Kirim">➤</button>
+      </div>
+    </section>
+
+    <!-- AI TOOLS -->
+    <section class="view" id="view-tools" data-view="tools">
+      <div class="page-head" data-anim>
+        <h2>AI Tools</h2>
+        <p class="muted small">Setiap tool mengirim instruksi nyata ke API AI Anda.</p>
+      </div>
+      <div class="tool-grid" id="toolGrid"></div>
+
+      <div class="card panel" id="toolPanel" hidden>
+        <h3 id="toolTitle"></h3>
+        <p class="muted small" id="toolDesc"></p>
+        <label class="field"><span id="toolInLabel"></span><textarea id="toolInput" rows="5"></textarea></label>
+        <label class="field" id="toolOptWrap" hidden><span id="toolOptLabel"></span><input id="toolOpt" type="text" /></label>
+        <button class="btn full" id="toolRun">Jalankan</button>
+        <div class="output-head">
+          <span class="muted small">Hasil</span>
+          <button class="btn ghost small" id="toolCopy" hidden>Salin</button>
+        </div>
+        <div class="output" id="toolOutput" aria-live="polite">Hasil akan tampil di sini.</div>
+      </div>
+    </section>
+
+    <!-- PINNED SPACE -->
+    <section class="view" id="view-pinned" data-view="pinned">
+      <div class="page-head" data-anim>
+        <h2>Pinned Space</h2>
+        <p class="muted small">Frame terkunci berisi catatan berurutan. Maksimal 12 item.</p>
+      </div>
+      <div class="card" data-anim>
+        <div class="row between">
+          <span class="lock">🔒 LOCKED FRAME</span>
+          <span class="counter" id="pinCount">0/12</span>
+        </div>
+        <div class="inline-form">
+          <input id="pinInput" maxlength="280" placeholder="Tulis catatan…" aria-label="Catatan baru" />
+          <button class="btn" id="pinAdd">Tambah</button>
+        </div>
+        <div class="pin-frame">
+          <ol class="pin-list" id="pinList"></ol>
+          <p class="muted small center" id="pinEmpty">Belum ada catatan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings" data-view="settings">
+      <div class="page-head" data-anim><h2>Settings</h2></div>
+
+      <div class="warning" data-anim>
+        ⚠️ Menyimpan API key di browser <strong>tidak aman</strong> untuk aplikasi publik. Siapa pun yang punya akses ke perangkat atau browser ini bisa membacanya. Gunakan key dengan batas pemakaian dan cabut jika bocor.
+      </div>
+
+      <form class="card" id="settingsForm" data-anim>
+        <h3>Koneksi AI</h3>
+        <label class="field"><span>API Endpoint (format OpenAI)</span>
+          <input id="setEndpoint" type="url" autocomplete="off" placeholder="https://api.openai.com/v1" required />
+        </label>
+        <label class="field"><span>Model</span>
+          <input id="setModel" type="text" autocomplete="off" placeholder="gpt-4o-mini" required />
+        </label>
+        <label class="field"><span>API Key</span>
+          <div class="key-row">
+            <input id="setKey" type="password" autocomplete="off" spellcheck="false" />
+            <button type="button" class="btn ghost small" id="toggleKey">Lihat</button>
+          </div>
+        </label>
+        <div class="row">
+          <button class="btn" type="submit">Simpan</button>
+          <button class="btn ghost" type="button" id="clearCreds">Hapus Kredensial</button>
+        </div>
+        <p class="small" id="settingsMsg" aria-live="polite"></p>
+
+        <h3 style="margin-top:18px">Tampilan</h3>
+        <label class="field"><span>Warna aksen</span>
+          <select id="setAccent">
+            <option value="blue">Biru Neon</option>
+            <option value="cyan">Cyan Neon</option>
+            <option value="ice">Putih Es</option>
+          </select>
+        </label>
+        <label class="toggle"><input type="checkbox" id="setGlow" /><span>Efek neon glow</span></label>
+        <label class="field"><span>Animasi</span>
+          <select id="setMotion">
+            <option value="normal">Normal (stagger + smooth scroll)</option>
+            <option value="minimal">Minimal (fade saja)</option>
+            <option value="off">Mati</option>
+          </select>
+        </label>
+      </form>
+
+      <div class="card" data-anim>
+        <h3>Tentang Aplikasi</h3>
+        <p class="muted small">AETHER AI v1.0.0. Personal AI Workspace. Dibuat dengan HTML, CSS, dan JavaScript ES Modules. Animasi memakai Motion dan Lenis. APK dibuat dengan Capacitor.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING PILL NAVIGATION -->
+  <nav class="pill-nav" aria-label="Navigasi utama">
+    <span class="pill-indicator" aria-hidden="true"></span>
+    <button class="nav-item active" data-nav="home"><span class="nav-icon">🏠</span><span>Home</span></button>
+    <button class="nav-item" data-nav="chat"><span class="nav-icon">💬</span><span>AI Chat</span></button>
+    <button class="nav-item" data-nav="tools"><span class="nav-icon">🧰</span><span>AI Tools</span></button>
+    <button class="nav-item" data-nav="pinned"><span class="nav-icon">📌</span><span>Pinned Space</span></button>
+    <button class="nav-item" data-nav="settings"><span class="nav-icon">⚙️</span><span>Settings</span></button>
+  </nav>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
