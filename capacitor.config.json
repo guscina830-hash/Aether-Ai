@@ -1,0 +1,11 @@
+{
+  "appId": "com.aether.ai",
+  "appName": "AETHER AI",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#000000"
+  }
+}
